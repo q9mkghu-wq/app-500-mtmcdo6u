@@ -309,6 +309,87 @@
   }
   .btn-known:hover { background: #c8e6c9; }
   .btn-known.undo { background: #eee; color: #666; }
+
+  /* ===== 집중 모드 (한 단어씩 맞추기) ===== */
+  .focus-start {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 6px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245,124,0,0.4);
+    transition: transform 0.2s;
+  }
+  .focus-start:hover { transform: scale(1.03); }
+  .focus-hint { text-align: center; font-size: 0.8em; color: #999; margin-bottom: 18px; }
+
+  #word-focus { display: none; max-width: 560px; margin: 0 auto; }
+  #section-words.focus-active > :not(#word-focus) { display: none; }
+  #word-focus { scroll-margin-top: 120px; }
+  #section-words.focus-active #word-focus { display: block; }
+
+  .focus-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .focus-top button {
+    border: 1px solid #ccc; background: white; color: #666; border-radius: 16px;
+    padding: 6px 12px; font-size: 0.8em; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .focus-progress { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .focus-progress-bar { flex: 1; height: 10px; background: #e0e0e0; border-radius: 6px; overflow: hidden; }
+  #focus-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #667eea, #764ba2); transition: width 0.3s; }
+  #focus-progress-text { font-size: 0.8em; font-weight: 700; color: #667eea; min-width: 56px; text-align: right; }
+
+  .focus-card {
+    background: white; border-radius: 24px; padding: 26px 16px 24px;
+    text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.12); min-height: 380px;
+  }
+  .focus-emoji { font-size: clamp(90px, min(32vw, 19vh), 190px); line-height: 1.1; margin-bottom: 6px; }
+  .focus-q { color: #888; font-size: 1em; font-weight: 600; margin: 6px 0 16px; }
+  .focus-en { font-size: 2.4em; font-weight: 800; color: #333; margin: 6px 0; word-break: break-word; }
+  .focus-ko { font-size: 1.6em; font-weight: 700; color: #667eea; margin: 4px 0 10px; }
+
+  .focus-main, .focus-sub, .focus-sound, .focus-yes, .focus-no {
+    border: none; border-radius: 26px; cursor: pointer; font-weight: 700; transition: transform 0.15s;
+  }
+  .focus-main:hover, .focus-sub:hover, .focus-sound:hover, .focus-yes:hover, .focus-no:hover { transform: scale(1.04); }
+  .focus-main {
+    display: block; width: 100%; max-width: 360px; margin: 14px auto 0; padding: 15px 20px;
+    font-size: 1.15em; background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+    box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+  }
+  .focus-sub { display: block; width: 100%; max-width: 360px; margin: 10px auto 0; padding: 11px 16px; font-size: 0.95em; background: #eee; color: #666; }
+  .focus-sound { margin: 4px 0 8px; padding: 8px 18px; font-size: 0.9em; background: #fff3cd; color: #b26a00; }
+  .focus-actions { display: flex; gap: 12px; margin-top: 14px; }
+  .focus-yes, .focus-no { flex: 1; padding: 14px 8px; font-size: 1.1em; line-height: 1.3; }
+  .focus-yes small, .focus-no small { display: block; font-size: 0.65em; font-weight: 600; opacity: 0.85; }
+  .focus-yes { background: linear-gradient(135deg, #4caf50, #2e7d32); color: white; }
+  .focus-yes.wide { display: block; width: 100%; max-width: 360px; margin: 10px auto 0; }
+  .focus-no { background: #ffe0b2; color: #b26a00; }
+
+  .focus-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .focus-opt {
+    padding: 16px 8px; border: 3px solid #c5cae9; background: white; border-radius: 16px;
+    font-size: 1.2em; font-weight: 700; color: #3f51b5; cursor: pointer; transition: all 0.15s; word-break: break-word;
+  }
+  .focus-opt:hover:not(:disabled) { border-color: #667eea; transform: scale(1.03); }
+  .focus-opt.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+  .focus-opt.wrong { background: #ffebee; border-color: #e53935; color: #c62828; animation: shake 0.4s; }
+  .focus-opt.dim { opacity: 0.4; }
+  .focus-opt:disabled { cursor: default; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .focus-feedback { margin-top: 14px; font-weight: 700; font-size: 1.05em; }
+  .focus-feedback.ok { color: #2e7d32; }
+  .focus-feedback.bad { color: #c62828; }
+
+  .focus-summary { display: flex; gap: 12px; justify-content: center; margin: 12px 0; }
+  .focus-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 8px; }
+  .focus-chip { background: #fff3e0; color: #b26a00; border-radius: 14px; padding: 5px 10px; font-size: 0.85em; font-weight: 600; }
   .empty-msg {
     text-align: center;
     padding: 30px 10px;
@@ -462,6 +543,8 @@
 <!-- WORDS -->
 <div id="section-words" class="section">
   <h2 class="section-title">📖 영어 단어 500개</h2>
+  <button class="focus-start" onclick="startFocus()">🎯 집중 모드 · 한 단어씩 맞추기 (<span id="focus-start-count">0</span>개)</button>
+  <div class="focus-hint">아래에서 고른 단계 / 검색 / 외운 단어 숨김 설정이 그대로 적용돼요</div>
   <div class="stats-bar">
     <div class="stat-box"><div class="stat-num" id="word-count">500</div><div class="stat-label">전체 단어</div></div>
     <div class="stat-box"><div class="stat-num" id="learned-count">0</div><div class="stat-label">학습한 단어</div></div>
@@ -485,6 +568,24 @@
     <button class="level-tab" onclick="filterLevel('중학', this)">중학교</button>
   </div>
   <div class="words-grid" id="words-grid"></div>
+
+  <!-- 집중 모드 화면 -->
+  <div id="word-focus">
+    <div class="focus-top">
+      <button onclick="exitFocus()">✖ 나가기</button>
+      <div class="focus-progress">
+        <div class="focus-progress-bar"><div id="focus-progress-fill"></div></div>
+        <span id="focus-progress-text">0 / 0</span>
+      </div>
+      <button onclick="focusShuffleNow()">🔀 섞기</button>
+    </div>
+    <div class="view-toggle" id="focus-mode-toggle">
+      <button data-mode="card" onclick="setFocusMode('card')">🃏 카드</button>
+      <button data-mode="en" onclick="setFocusMode('en')">🔤 영어 고르기</button>
+      <button data-mode="ko" onclick="setFocusMode('ko')">🇰🇷 뜻 고르기</button>
+    </div>
+    <div class="focus-card" id="focus-body"></div>
+  </div>
 </div>
 
 <!-- SENTENCES -->
@@ -1125,13 +1226,9 @@ function resetMixed(btn) {
 function buildWords() {
   const grid = document.getElementById('words-grid');
   grid.innerHTML = '';
-  let filtered = wordsData.filter(w => {
-    const levelMatch = currentLevel === 'all' || w.level === currentLevel;
-    const searchMatch = searchQuery === '' || w.word.toLowerCase().includes(searchQuery) || w.meaning.includes(searchQuery);
-    const knownMatch = !(hideKnown && knownWords.has(w.word));
-    return levelMatch && searchMatch && knownMatch;
-  });
+  let filtered = getFilteredWords();
   document.getElementById('word-count').textContent = filtered.length;
+  document.getElementById('focus-start-count').textContent = filtered.length;
   document.getElementById('learned-count').textContent = learnedWords.size;
   document.getElementById('known-count').textContent = knownWords.size;
 
@@ -1193,6 +1290,225 @@ function buildWords() {
     };
     grid.appendChild(card);
   });
+}
+
+// 목록과 집중 모드가 같은 필터(단계/검색/외운 단어 숨김)를 쓰도록 한 곳에 모았어요
+function getFilteredWords() {
+  return wordsData.filter(w => {
+    const levelMatch = currentLevel === 'all' || w.level === currentLevel;
+    const searchMatch = searchQuery === '' || w.word.toLowerCase().includes(searchQuery) || w.meaning.includes(searchQuery);
+    const knownMatch = !(hideKnown && knownWords.has(w.word));
+    return levelMatch && searchMatch && knownMatch;
+  });
+}
+
+// ===================== 집중 모드 (한 단어씩 맞추기) =====================
+let focus = null;
+let focusMode = 'card';   // 'card' 카드 | 'en' 영어 고르기 | 'ko' 뜻 고르기
+try {
+  const m = localStorage.getItem('focusMode');
+  if (m === 'card' || m === 'en' || m === 'ko') focusMode = m;
+} catch (e) {}
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startFocus(deck) {
+  const list = (Array.isArray(deck) && deck.length) ? deck.slice() : getFilteredWords();
+  if (!list.length) { showToast('집중해서 볼 단어가 없어요'); return; }
+  focus = { deck: list, queue: list.slice(), done: 0, retry: new Set(),
+            revealed: false, picked: null, options: null, optionsFor: null };
+  document.getElementById('section-words').classList.add('focus-active');
+  const panel = document.getElementById('word-focus');
+  if (panel.scrollIntoView) panel.scrollIntoView({ block: 'start' });   // 헤더가 가리지 않게 맨 위로
+  renderFocus();
+}
+
+function exitFocus() {
+  focus = null;
+  document.getElementById('section-words').classList.remove('focus-active');
+  buildWords();
+}
+
+function resetFocusQuestion() {
+  if (!focus) return;
+  focus.revealed = false; focus.picked = null; focus.options = null; focus.optionsFor = null;
+}
+
+function setFocusMode(mode) {
+  focusMode = mode;
+  try { localStorage.setItem('focusMode', mode); } catch (e) {}
+  if (focus) { resetFocusQuestion(); renderFocus(); }
+}
+
+function focusShuffleNow() {
+  if (!focus) return;
+  shuffleArray(focus.queue);
+  resetFocusQuestion();
+  renderFocus();
+  showToast('🔀 순서를 섞었어요');
+}
+
+function focusSpeak() {
+  if (focus && focus.queue.length) speak(focus.queue[0].word);
+}
+
+// 오답 보기: 같은 단계 단어를 먼저 쓰고, 부족하면 다른 단계에서 채워요
+function makeFocusOptions(w) {
+  const key = focusMode === 'ko' ? 'meaning' : 'word';
+  const seen = new Set([w[key]]);
+  const same = shuffleArray(wordsData.filter(x => x.level === w.level));
+  const other = shuffleArray(wordsData.filter(x => x.level !== w.level));
+  const picks = [];
+  for (const x of same.concat(other)) {
+    if (picks.length >= 3) break;
+    if (seen.has(x[key])) continue;
+    seen.add(x[key]);
+    picks.push({ text: x[key], isCorrect: false });
+  }
+  picks.push({ text: w[key], isCorrect: true });
+  return shuffleArray(picks);
+}
+
+function renderFocus() {
+  const f = focus;
+  if (!f) return;
+  document.querySelectorAll('#focus-mode-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mode === focusMode));
+  const pct = f.deck.length ? Math.round(f.done / f.deck.length * 100) : 0;
+  document.getElementById('focus-progress-text').textContent = f.done + ' / ' + f.deck.length;
+  document.getElementById('focus-progress-fill').style.width = pct + '%';
+  if (!f.queue.length) { renderFocusEnd(); return; }
+
+  const w = f.queue[0];
+  let html = `<div class="focus-emoji">${w.emoji}</div>`;
+
+  if (focusMode === 'card') {
+    html += `<div class="focus-q">이 그림, 영어로 뭘까요?</div>`;
+    if (!f.revealed) {
+      html += `<button class="focus-main" onclick="focusReveal()">👁️ 정답 보기</button>`;
+    } else {
+      html += `<div class="focus-en">${w.word}</div>
+        <div class="focus-ko">${w.meaning}</div>
+        <button class="focus-sound" onclick="focusSpeak()">🔊 다시 듣기</button>
+        <div class="focus-actions">
+          <button class="focus-no" onclick="focusAnswerCard(false)">😅 몰라요<small>다시 나와요</small></button>
+          <button class="focus-yes" onclick="focusAnswerCard(true)">😀 알아요<small>외운 단어로 저장</small></button>
+        </div>`;
+    }
+  } else {
+    if (!f.options || f.optionsFor !== w.word) { f.options = makeFocusOptions(w); f.optionsFor = w.word; }
+    if (focusMode === 'en') {
+      html += `<div class="focus-ko">${w.meaning}</div><div class="focus-q">알맞은 영어 단어를 골라요</div>`;
+    } else {
+      html += `<div class="focus-en">${w.word}</div>
+        <button class="focus-sound" onclick="focusSpeak()">🔊 듣기</button>
+        <div class="focus-q">알맞은 뜻을 골라요</div>`;
+    }
+    html += '<div class="focus-options">';
+    f.options.forEach((o, i) => {
+      let cls = 'focus-opt';
+      if (f.picked !== null) {
+        if (o.isCorrect) cls += ' correct';
+        else if (i === f.picked) cls += ' wrong';
+        else cls += ' dim';
+      }
+      html += `<button class="${cls}" onclick="focusPick(${i})"${f.picked !== null ? ' disabled' : ''}>${o.text}</button>`;
+    });
+    html += '</div>';
+    if (f.picked !== null) {
+      const ok = f.options[f.picked].isCorrect;
+      const answer = focusMode === 'ko' ? w.meaning : w.word;
+      html += `<div class="focus-feedback ${ok ? 'ok' : 'bad'}">${ok ? '🎉 정답!' : '😮 아쉬워요! 정답은 "' + answer + '" 이에요. 나중에 다시 나와요.'}</div>
+        <button class="focus-main" onclick="focusNext()">다음 ▶</button>`;
+    }
+  }
+  document.getElementById('focus-body').innerHTML = html;
+}
+
+// 카드 모드: 정답 보기 → 알아요 / 몰라요
+function focusReveal() {
+  const f = focus;
+  if (!f || !f.queue.length) return;
+  f.revealed = true;
+  learnedWords.add(f.queue[0].word);
+  speak(f.queue[0].word);
+  renderFocus();
+}
+
+function focusAnswerCard(knew) {
+  const f = focus;
+  if (!f || !f.queue.length) return;
+  const w = f.queue[0];
+  if (knew) {
+    f.queue.shift();
+    f.done++;
+    knownWords.add(w.word);       // 알아요 = 외운 단어로 저장 (목록에서 숨겨져요)
+    saveKnownWords();
+  } else {
+    f.retry.add(w.word);
+    f.queue.push(f.queue.shift()); // 몰라요 = 맨 뒤로 보내서 다시 풀어요
+  }
+  resetFocusQuestion();
+  renderFocus();
+}
+
+// 퀴즈 모드: 보기 고르기 → 다음
+function focusPick(i) {
+  const f = focus;
+  if (!f || !f.queue.length || f.picked !== null || !f.options) return;
+  const w = f.queue[0];
+  f.picked = i;
+  learnedWords.add(w.word);
+  speak(w.word);
+  if (!f.options[i].isCorrect) f.retry.add(w.word);
+  renderFocus();
+}
+
+function focusNext() {
+  const f = focus;
+  if (!f || f.picked === null) return;
+  if (f.options[f.picked].isCorrect) { f.queue.shift(); f.done++; }
+  else { f.queue.push(f.queue.shift()); }   // 틀린 단어는 뒤로 보내서 다시 나와요
+  resetFocusQuestion();
+  renderFocus();
+}
+
+function renderFocusEnd() {
+  const f = focus;
+  const retryWords = f.deck.filter(w => f.retry.has(w.word));
+  const firstTry = f.deck.filter(w => !f.retry.has(w.word));
+  const unmarked = firstTry.filter(w => !knownWords.has(w.word));
+  let html = `<div class="focus-emoji">🎉</div><div class="focus-en">모두 끝났어요!</div>
+    <div class="focus-summary">
+      <div class="stat-box"><div class="stat-num">${firstTry.length}</div><div class="stat-label">처음부터 맞힌 단어</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#e67e22">${retryWords.length}</div><div class="stat-label">헷갈린 단어</div></div>
+    </div>`;
+  if (retryWords.length) {
+    html += `<div class="focus-chips">${retryWords.map(w => `<span class="focus-chip">${w.emoji} ${w.word} · ${w.meaning}</span>`).join('')}</div>`;
+  }
+  if (retryWords.length) html += `<button class="focus-main" onclick="focusRetryOnly()">🔁 헷갈린 ${retryWords.length}개만 다시</button>`;
+  if (unmarked.length) html += `<button class="focus-yes wide" onclick="focusMarkKnown()">✅ 처음부터 맞힌 ${unmarked.length}개 외운 단어로 저장</button>`;
+  html += `<button class="focus-sub" onclick="startFocus(focus.deck)">🔄 처음부터 다시</button>
+    <button class="focus-sub" onclick="exitFocus()">✖ 나가기</button>`;
+  document.getElementById('focus-body').innerHTML = html;
+}
+
+function focusRetryOnly() {
+  if (!focus) return;
+  startFocus(focus.deck.filter(w => focus.retry.has(w.word)));
+}
+
+function focusMarkKnown() {
+  if (!focus) return;
+  focus.deck.filter(w => !focus.retry.has(w.word)).forEach(w => knownWords.add(w.word));
+  saveKnownWords();
+  showToast('✅ 외운 단어로 저장했어요!');
+  renderFocus();
 }
 
 function saveKnownWords() {
